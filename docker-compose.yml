@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres
+    platform: linux/amd64
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=react_develop
+      - POSTGRES_PASSWORD=postgres
+    healthcheck:
+      test: "psql -U postgres"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    command: node src/server/server.js
+    volumes:
+      - .:/code
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: .
+    command: npm run dev -- --host --port 5173
+    volumes:
+      - .:/code
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  db-data:
