@@ -5,13 +5,12 @@ React、Docker、Playwright、Gauge、Vitest、PostgreSQL、Prismaを使用し�
 ## 技術スタック
 
 - **フロントエンド**: React 19 + TypeScript + Vite
-- **バックエンド**: Node.js + Express (予定)
+- **バックエンド**: Node.js + Express
 - **データベース**: PostgreSQL
 - **ORM**: Prisma
 - **テスト**: 
   - 単体テスト: Vitest
-  - E2Eテスト: Playwright
-  - BDDテスト: Gauge
+  - E2Eテスト: Playwright, Gauge
 - **コンテナ**: Docker
 - **開発環境**: ESLint + TypeScript
 
